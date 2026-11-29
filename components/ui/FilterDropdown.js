@@ -33,8 +33,28 @@ export default function FilterDropdown({
   const displayLabel = selected?.label || label || "Select";
   const padClass = size === "sm" ? "px-2.5 py-1.5 text-xs" : "px-3.5 py-2 text-sm";
 
+  const selectedIndex = options.findIndex((o) => String(o.value) === String(value));
+
+  const handleKeyDown = (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (!open) setOpen(true);
+      else if (options.length) {
+        const next = options[(selectedIndex + 1) % options.length];
+        onChange(next.value);
+      }
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!open) setOpen(true);
+      else if (options.length) {
+        const prev = options[(selectedIndex - 1 + options.length) % options.length];
+        onChange(prev.value);
+      }
+    }
+  };
+
   return (
-    <div ref={rootRef} className={`relative ${className}`}>
+    <div ref={rootRef} onKeyDown={handleKeyDown} className={`relative ${className}`}>
       <button
         type="button"
         aria-label={label}

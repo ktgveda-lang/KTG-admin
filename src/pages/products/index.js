@@ -35,6 +35,7 @@ function ProductsPage({ toaster }) {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
+  const [formErrors, setFormErrors] = useState({});
   const [imageFile, setImageFile] = useState(null);
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
@@ -84,6 +85,23 @@ function ProductsPage({ toaster }) {
 
   const handleSave = async (e) => {
     e.preventDefault();
+    const nextErrors = {};
+    if (!form.name.trim() || form.name.trim().length < 2) {
+      nextErrors.name = "Product name is required (min 2 characters)";
+    }
+    const priceNum = Number(form.price);
+    if (!form.price || Number.isNaN(priceNum) || priceNum <= 0) {
+      nextErrors.price = "Enter a valid INR price greater than 0";
+    }
+    if (form.compareAtPrice !== "" && (Number.isNaN(Number(form.compareAtPrice)) || Number(form.compareAtPrice) < 0)) {
+      nextErrors.compareAtPrice = "Compare price cannot be negative";
+    }
+    if (form.stock !== "" && (Number.isNaN(Number(form.stock)) || Number(form.stock) < 0)) {
+      nextErrors.stock = "Stock cannot be negative";
+    }
+    setFormErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
+
     setSaving(true);
     try {
       const fd = new FormData();
@@ -234,7 +252,7 @@ function ProductsPage({ toaster }) {
         subtitle="Catalog Management"
         size="lg"
       >
-        <form onSubmit={handleSave} className="space-y-4">
+        <form onSubmit={handleSave} noValidate className="space-y-4">
             <div>
               <label className="block text-xs font-semibold uppercase text-[#4A5D52]">Name *</label>
               <input
@@ -242,8 +260,12 @@ function ProductsPage({ toaster }) {
                 required
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE5D8] px-3 py-2 text-sm outline-none focus:border-[#397A50]"
+                placeholder="e.g. Jamun Beej Churna"
+                className={`mt-1 w-full rounded-xl border px-3 py-2 text-sm outline-none focus:border-[#397A50] ${
+                  formErrors.name ? "border-red-400" : "border-[#DCE5D8]"
+                }`}
               />
+              {formErrors.name && <p className="mt-1 text-xs text-red-600">{formErrors.name}</p>}
             </div>
             <div>
               <label className="block text-xs font-semibold uppercase text-[#4A5D52]">Description</label>
@@ -251,37 +273,55 @@ function ProductsPage({ toaster }) {
                 rows={3}
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
+                placeholder="Ayurvedic seed churna formulation, key benefits, and dosage..."
                 className="mt-1 w-full rounded-xl border border-[#DCE5D8] px-3 py-2 text-sm outline-none focus:border-[#397A50]"
               />
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-semibold uppercase text-[#4A5D52]">Price *</label>
+                <label className="block text-xs font-semibold uppercase text-[#4A5D52]">Price (₹) *</label>
                 <input
                   type="number"
+                  min="1"
                   required
                   value={form.price}
                   onChange={(e) => setForm({ ...form, price: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-[#DCE5D8] px-3 py-2 text-sm"
+                  placeholder="e.g. 399"
+                  className={`mt-1 w-full rounded-xl border px-3 py-2 text-sm ${
+                    formErrors.price ? "border-red-400" : "border-[#DCE5D8]"
+                  }`}
                 />
+                {formErrors.price && <p className="mt-1 text-xs text-red-600">{formErrors.price}</p>}
               </div>
               <div>
-                <label className="block text-xs font-semibold uppercase text-[#4A5D52]">Compare Price</label>
+                <label className="block text-xs font-semibold uppercase text-[#4A5D52]">Compare Price (₹)</label>
                 <input
                   type="number"
+                  min="0"
                   value={form.compareAtPrice}
                   onChange={(e) => setForm({ ...form, compareAtPrice: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-[#DCE5D8] px-3 py-2 text-sm"
+                  placeholder="e.g. 499"
+                  className={`mt-1 w-full rounded-xl border px-3 py-2 text-sm ${
+                    formErrors.compareAtPrice ? "border-red-400" : "border-[#DCE5D8]"
+                  }`}
                 />
+                {formErrors.compareAtPrice && (
+                  <p className="mt-1 text-xs text-red-600">{formErrors.compareAtPrice}</p>
+                )}
               </div>
               <div>
                 <label className="block text-xs font-semibold uppercase text-[#4A5D52]">Stock</label>
                 <input
                   type="number"
+                  min="0"
                   value={form.stock}
                   onChange={(e) => setForm({ ...form, stock: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-[#DCE5D8] px-3 py-2 text-sm"
+                  placeholder="e.g. 100"
+                  className={`mt-1 w-full rounded-xl border px-3 py-2 text-sm ${
+                    formErrors.stock ? "border-red-400" : "border-[#DCE5D8]"
+                  }`}
                 />
+                {formErrors.stock && <p className="mt-1 text-xs text-red-600">{formErrors.stock}</p>}
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3 items-center">

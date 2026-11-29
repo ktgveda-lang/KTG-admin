@@ -141,15 +141,14 @@ export default function Login(props) {
   };
 
   const inputCls = (hasError) =>
-    `flex items-center gap-3 rounded-xl px-4 py-3 border transition-all ${
-      hasError
-        ? "border-red-300 bg-red-50"
-        : "border-[#DCE5D8] bg-[#F8F5E9]/60 focus-within:border-[#397A50] focus-within:bg-white"
+    `flex items-center gap-3 rounded-xl px-4 py-3 border transition-all ${hasError
+      ? "border-red-300 bg-red-50"
+      : "border-[#DCE5D8] bg-[#F8F5E9]/60 focus-within:border-[#397A50] focus-within:bg-white"
     }`;
 
   return (
     <div className="min-h-screen bg-[#F8F5E9] flex items-center justify-center p-4 sm:p-6 lg:p-8">
-      <div className="w-full max-w-5xl overflow-hidden rounded-3xl border border-[#DCE5D8] bg-white shadow-sm grid lg:grid-cols-12">
+      <div className="w-full max-w-7xl overflow-hidden rounded-3xl border border-[#DCE5D8] bg-white shadow-sm grid lg:grid-cols-12">
         {/* Left Botanical Column */}
         <aside className="relative hidden lg:flex lg:col-span-6 flex-col justify-between overflow-hidden p-10 bg-[#174D32]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -239,7 +238,12 @@ export default function Login(props) {
             </div>
 
             {otpStep ? (
-              <>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  submitOtp();
+                }}
+              >
                 <div className="flex justify-between gap-2 mb-6" onPaste={handleOtpPaste}>
                   {otp.map((digit, i) => (
                     <input
@@ -252,23 +256,23 @@ export default function Login(props) {
                       value={digit}
                       onChange={(e) => handleOtpChange(i, e.target.value)}
                       onKeyDown={(e) => handleOtpKeyDown(i, e)}
-                      className={`w-14 h-14 text-center text-2xl font-bold text-[#174D32] caret-[#174D32] rounded-xl border-2 outline-none transition-all focus:border-[#397A50] focus:bg-white ${
-                        digit ? "border-[#397A50] bg-[#E9F1E5]/50" : "border-[#DCE5D8] bg-[#F8F5E9]/60"
-                      }`}
+                      className={`w-14 h-14 text-center text-2xl font-bold text-[#174D32] caret-[#174D32] rounded-xl border-2 outline-none transition-all focus:border-[#397A50] focus:bg-white ${digit ? "border-[#397A50] bg-[#E9F1E5]/50" : "border-[#DCE5D8] bg-[#F8F5E9]/60"
+                        }`}
                     />
                   ))}
                 </div>
                 <button
-                  onClick={submitOtp}
+                  type="submit"
                   className="w-full py-3 rounded-full bg-[#174D32] hover:bg-[#113B26] text-white text-sm font-semibold transition-colors cursor-pointer"
                 >
                   Verify &amp; Sign In
                 </button>
                 <div className="flex justify-between mt-4 text-xs">
-                  <button className="text-[#4A5D52] hover:underline cursor-pointer" onClick={backToPassword}>
+                  <button type="button" className="text-[#4A5D52] hover:underline cursor-pointer" onClick={backToPassword}>
                     Back
                   </button>
                   <button
+                    type="button"
                     className="text-[#397A50] font-semibold hover:underline disabled:no-underline disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                     onClick={resendOtp}
                     disabled={cooldown > 0}
@@ -276,9 +280,14 @@ export default function Login(props) {
                     {cooldown > 0 ? `Resend in 0:${String(cooldown).padStart(2, "0")}` : "Resend code"}
                   </button>
                 </div>
-              </>
+              </form>
             ) : (
-              <>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  submit();
+                }}
+              >
                 <div className="mb-4">
                   <label className="block text-xs font-semibold text-[#15241C] mb-1.5">
                     Email Address
@@ -291,7 +300,6 @@ export default function Login(props) {
                       className="bg-transparent outline-none w-full text-sm text-[#15241C] placeholder-[#4A5D52]/60"
                       value={userDetail.username}
                       onChange={(e) => setUserDetail({ ...userDetail, username: e.target.value })}
-                      onKeyDown={(e) => e.key === "Enter" && submit()}
                     />
                   </div>
                   {submitted && !userDetail.username && (
@@ -311,10 +319,10 @@ export default function Login(props) {
                       className="bg-transparent outline-none w-full text-sm text-[#15241C] placeholder-[#4A5D52]/60 pr-2"
                       value={userDetail.password}
                       onChange={(e) => setUserDetail({ ...userDetail, password: e.target.value.trim() })}
-                      onKeyDown={(e) => e.key === "Enter" && submit()}
                     />
                     <button
                       type="button"
+                      aria-label={showPassword ? "Hide password" : "Show password"}
                       onClick={() => setShowPassword((v) => !v)}
                       className="text-[#4A5D52] hover:text-[#174D32] transition-colors cursor-pointer"
                     >
@@ -328,6 +336,7 @@ export default function Login(props) {
 
                 <div className="flex justify-end mt-2 mb-6">
                   <button
+                    type="button"
                     className="text-xs text-[#397A50] font-semibold hover:text-[#174D32] hover:underline cursor-pointer"
                     onClick={() => router.push("/forgot-password")}
                   >
@@ -336,13 +345,13 @@ export default function Login(props) {
                 </div>
 
                 <button
-                  onClick={() => submit()}
+                  type="submit"
                   className="w-full h-12 rounded-full bg-[#174D32] hover:bg-[#113B26] text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   Sign In
                   <ArrowRight size={16} />
                 </button>
-              </>
+              </form>
             )}
 
             <p className="text-[#4A5D52] text-xs text-center mt-8">

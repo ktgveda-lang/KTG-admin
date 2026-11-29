@@ -18,11 +18,15 @@ export default function ConfirmationModal({
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (open) {
-      setReason("");
-      setError("");
-    }
-  }, [open]);
+    if (!open) return;
+    setReason("");
+    setError("");
+    const onKey = (e) => {
+      if (e.key === "Escape" && !loading) onClose?.();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, loading, onClose]);
 
   if (!open) return null;
 
