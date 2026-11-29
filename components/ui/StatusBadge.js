@@ -14,6 +14,13 @@ const STATUS_STYLES = {
   "not interested": "bg-slate-100 text-slate-700 border-slate-200",
   lost: "bg-red-50 text-red-700 border-red-200",
   missed: "bg-red-50 text-red-700 border-red-200",
+  "in progress": "bg-blue-50 text-blue-800 border-blue-200",
+  responded: "bg-sky-50 text-sky-800 border-sky-200",
+  resolved: "bg-[#E9F1E5] text-[#174D32] border-[#397A50]/20",
+  closed: "bg-slate-100 text-slate-700 border-slate-200",
+  low: "bg-slate-100 text-slate-700 border-slate-200",
+  medium: "bg-amber-50 text-amber-800 border-amber-200",
+  high: "bg-red-50 text-red-700 border-red-200",
 
   pending: "bg-amber-50 text-amber-800 border-amber-200",
   processing: "bg-blue-50 text-blue-800 border-blue-200",

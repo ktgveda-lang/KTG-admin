@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Phone, X } from "lucide-react";
+import { Phone } from "lucide-react";
+import SideDrawer from "@/components/ui/SideDrawer";
 import { Api } from "@/services/service";
 import { CALL_OUTCOMES, LEAD_STATUSES } from "./LeadConstants";
 
@@ -43,17 +44,14 @@ export default function LeadCallModal({ open, lead, onClose, onSaved, toaster, r
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">
-      <div className="w-full max-w-md rounded-2xl border border-[#E2E8E1] bg-white p-6 shadow-xl space-y-4">
-        <div className="flex items-start justify-between">
-          <div>
-            <h2 className="text-lg font-semibold text-[#174D32]">Call {lead.fullname}</h2>
-            <p className="text-sm font-mono text-[#4A5D52]">{lead.mobile}</p>
-          </div>
-          <button type="button" onClick={onClose} className="rounded-lg p-1 hover:bg-[#F7F9F7] cursor-pointer">
-            <X className="h-4 w-4" />
-          </button>
-        </div>
+    <SideDrawer
+      open={open}
+      onClose={onClose}
+      title={`Call ${lead.fullname}`}
+      subtitle={lead.mobile}
+      size="md"
+    >
+      <div className="space-y-4">
 
         <a
           href={`tel:${lead.mobile}`}
@@ -145,6 +143,6 @@ export default function LeadCallModal({ open, lead, onClose, onSaved, toaster, r
           </div>
         </form>
       </div>
-    </div>
+    </SideDrawer>
   );
 }

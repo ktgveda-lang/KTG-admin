@@ -7,6 +7,7 @@ import FilterDropdown from "@/components/ui/FilterDropdown";
 import Pagination from "@/components/ui/Pagination";
 import ReusableDataTable from "@/components/ui/ReusableDataTable";
 import SearchBar from "@/components/ui/SearchBar";
+import SideDrawer from "@/components/ui/SideDrawer";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { Api } from "@/services/service";
 
@@ -156,46 +157,37 @@ function OrdersPage({ toaster }) {
         />
       </div>
 
-      {selectedOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">
-          <div className="w-full max-w-lg rounded-2xl border border-[#E2E8E1] bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#E2E8E1] pb-3">
-              <h2 className="text-lg font-semibold text-[#174D32]">
-                Order #{selectedOrder.orderNumber || selectedOrder._id?.slice(-6)}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setSelectedOrder(null)}
-                className="rounded-lg p-1 hover:bg-[#F7F9F7] cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="text-sm space-y-1">
+      <SideDrawer
+        open={Boolean(selectedOrder)}
+        onClose={() => setSelectedOrder(null)}
+        title={`Order #${selectedOrder?.orderNumber || selectedOrder?._id?.slice(-6) || ""}`}
+        subtitle="Order Details"
+        size="md"
+      >
+        {selectedOrder && (
+          <div className="space-y-5">
+            <div className="rounded-2xl border border-[#E2E8E1] bg-[#F7F9F7] p-4 text-sm space-y-1.5">
               <p><strong>Customer:</strong> {selectedOrder.user?.fullname || selectedOrder.address?.fullname}</p>
               <p><strong>Total:</strong> ₹{Number(selectedOrder.totalAmount || 0).toLocaleString("en-IN")}</p>
               <p><strong>Payment Method:</strong> {selectedOrder.paymentMethod || "—"}</p>
             </div>
             <div>
-              <label className="block text-xs font-semibold uppercase text-[#4A5D52]">
+              <label className="block text-xs font-semibold uppercase text-[#4A5D52] mb-1.5">
                 Update Order Status
               </label>
-              <select
-                disabled={updating}
+              <FilterDropdown
+                label="Order Status"
                 value={selectedOrder.orderStatus || "placed"}
-                onChange={(e) => handleStatusUpdate(selectedOrder._id, e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-[#DCE5D8] px-3 py-2 text-sm"
-              >
-                {["placed", "processing", "shipped", "out_for_delivery", "delivered", "cancelled"].map((st) => (
-                  <option key={st} value={st}>
-                    {st.replace(/_/g, " ")}
-                  </option>
-                ))}
-              </select>
+                onChange={(val) => !updating && handleStatusUpdate(selectedOrder._id, val)}
+                options={["placed", "processing", "shipped", "out_for_delivery", "delivered", "cancelled"].map((st) => ({
+                  value: st,
+                  label: st.replace(/_/g, " "),
+                }))}
+              />
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </SideDrawer>
     </div>
   );
 }

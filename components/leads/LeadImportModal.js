@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Download, FileSpreadsheet, Upload, X } from "lucide-react";
+import { Download, FileSpreadsheet, Upload } from "lucide-react";
+import SideDrawer from "@/components/ui/SideDrawer";
 import { ApiFormData } from "@/services/service";
 import { CRM_IMPORT_FIELDS } from "./LeadConstants";
 
@@ -126,17 +127,14 @@ export default function LeadImportModal({ open, onClose, onImported, toaster, ro
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">
-      <div className="w-full max-w-3xl rounded-2xl border border-[#E2E8E1] bg-white p-6 shadow-xl space-y-5 max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between border-b border-[#E2E8E1] pb-3">
-          <div>
-            <h2 className="text-lg font-semibold text-[#174D32]">Import Leads (Excel / CSV)</h2>
-            <p className="text-xs text-[#4A5D52]">Step {step} of 5</p>
-          </div>
-          <button type="button" onClick={handleClose} className="rounded-lg p-1 hover:bg-[#F7F9F7] cursor-pointer">
-            <X className="h-4 w-4" />
-          </button>
-        </div>
+    <SideDrawer
+      open={open}
+      onClose={handleClose}
+      title="Import Leads (Excel / CSV)"
+      subtitle={`Step ${step} of 5`}
+      size="xl"
+    >
+      <div className="space-y-5">
 
         {step === 1 && (
           <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#397A50]/40 bg-[#F7F9F7] p-10 text-center cursor-pointer hover:bg-[#E9F1E5]/40">
@@ -335,6 +333,6 @@ export default function LeadImportModal({ open, onClose, onImported, toaster, ro
           </div>
         )}
       </div>
-    </div>
+    </SideDrawer>
   );
 }

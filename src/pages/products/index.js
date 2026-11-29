@@ -8,6 +8,7 @@ import FilterDropdown from "@/components/ui/FilterDropdown";
 import Pagination from "@/components/ui/Pagination";
 import ReusableDataTable from "@/components/ui/ReusableDataTable";
 import SearchBar from "@/components/ui/SearchBar";
+import SideDrawer from "@/components/ui/SideDrawer";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { Api, ApiFormData } from "@/services/service";
 
@@ -226,15 +227,14 @@ function ProductsPage({ toaster }) {
         />
       </div>
 
-      {formOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">
-          <form
-            onSubmit={handleSave}
-            className="w-full max-w-lg rounded-2xl border border-[#E2E8E1] bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto"
-          >
-            <h2 className="text-lg font-semibold text-[#174D32]">
-              {editing ? "Edit Product" : "Add New Product"}
-            </h2>
+      <SideDrawer
+        open={formOpen}
+        onClose={() => setFormOpen(false)}
+        title={editing ? "Edit Product" : "Add New Product"}
+        subtitle="Catalog Management"
+        size="lg"
+      >
+        <form onSubmit={handleSave} className="space-y-4">
             <div>
               <label className="block text-xs font-semibold uppercase text-[#4A5D52]">Name *</label>
               <input
@@ -333,8 +333,7 @@ function ProductsPage({ toaster }) {
               </button>
             </div>
           </form>
-        </div>
-      )}
+      </SideDrawer>
 
       <ConfirmationModal
         open={Boolean(deleteTarget)}

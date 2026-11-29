@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Phone, SkipForward, X } from "lucide-react";
+import { Phone, SkipForward } from "lucide-react";
+import SideDrawer from "@/components/ui/SideDrawer";
 import { Api } from "@/services/service";
 import { CALL_OUTCOMES } from "./LeadConstants";
 
@@ -40,19 +41,14 @@ export default function BulkCallQueueModal({ open, leads = [], onClose, onComple
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">
-      <div className="w-full max-w-md rounded-2xl border border-[#E2E8E1] bg-white p-6 shadow-xl space-y-4">
-        <div className="flex items-center justify-between border-b border-[#E2E8E1] pb-3">
-          <div>
-            <h2 className="text-base font-semibold text-[#174D32]">Bulk Calling Queue</h2>
-            <p className="text-xs text-[#4A5D52]">
-              Lead {index + 1} of {leads.length}
-            </p>
-          </div>
-          <button type="button" onClick={onClose} className="rounded-lg p-1 hover:bg-[#F7F9F7] cursor-pointer">
-            <X className="h-4 w-4" />
-          </button>
-        </div>
+    <SideDrawer
+      open={open}
+      onClose={onClose}
+      title="Bulk Calling Queue"
+      subtitle={`Lead ${index + 1} of ${leads.length}`}
+      size="md"
+    >
+      <div className="space-y-4">
 
         <div className="rounded-xl bg-[#F7F9F7] p-4">
           <p className="text-lg font-bold text-[#15241C]">{current.fullname}</p>
@@ -108,6 +104,6 @@ export default function BulkCallQueueModal({ open, leads = [], onClose, onComple
           </div>
         </form>
       </div>
-    </div>
+    </SideDrawer>
   );
 }

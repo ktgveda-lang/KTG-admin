@@ -5,6 +5,7 @@ import { Download, Eye, RefreshCw, ShieldAlert, ShieldCheck, UserX } from "lucid
 import isAuth from "@/components/isAuth";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import ConfirmationModal from "@/components/ui/ConfirmationModal";
+import DatePicker from "@/components/ui/DatePicker";
 import FilterDropdown from "@/components/ui/FilterDropdown";
 import Pagination from "@/components/ui/Pagination";
 import ReusableDataTable from "@/components/ui/ReusableDataTable";
@@ -193,26 +194,24 @@ function CustomersPage({ toaster }) {
             ]}
           />
 
-          <input
-            type="date"
-            aria-label="Registered from"
+          <DatePicker
+            ariaLabel="Registered from"
+            placeholder="From date"
             value={dateFrom}
-            onChange={(e) => {
-              setDateFrom(e.target.value);
+            onChange={(val) => {
+              setDateFrom(val);
               setPage(1);
             }}
-            className="rounded-xl border border-[#DCE5D8] bg-white px-3 py-2 text-sm text-[#15241C] outline-none focus:border-[#397A50]"
           />
 
-          <input
-            type="date"
-            aria-label="Registered to"
+          <DatePicker
+            ariaLabel="Registered to"
+            placeholder="To date"
             value={dateTo}
-            onChange={(e) => {
-              setDateTo(e.target.value);
+            onChange={(val) => {
+              setDateTo(val);
               setPage(1);
             }}
-            className="rounded-xl border border-[#DCE5D8] bg-white px-3 py-2 text-sm text-[#15241C] outline-none focus:border-[#397A50]"
           />
         </div>
       </div>

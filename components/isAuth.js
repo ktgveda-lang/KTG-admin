@@ -15,6 +15,17 @@ const isAuth = (Component) => {
       const isPublic = AUTH_FREE_PAGES.includes(pathname);
 
       if (token && user) {
+        let parsedRole = "";
+        try {
+          parsedRole = JSON.parse(user)?.role || "";
+        } catch {
+          parsedRole = "";
+        }
+        if (!["admin", "superadmin", "manager"].includes(parsedRole)) {
+          localStorage.clear();
+          router.replace("/login");
+          return;
+        }
         if (isPublic) {
           router.replace("/");
           return;

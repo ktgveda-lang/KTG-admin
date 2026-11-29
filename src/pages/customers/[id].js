@@ -5,6 +5,7 @@ import isAuth from "@/components/isAuth";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import ConfirmationModal from "@/components/ui/ConfirmationModal";
 import ReusableDataTable from "@/components/ui/ReusableDataTable";
+import SideDrawer from "@/components/ui/SideDrawer";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { Api } from "@/services/service";
 
@@ -363,55 +364,55 @@ function CustomerDetailPage({ toaster }) {
         onClose={() => setModal({ open: false, nextStatus: "" })}
       />
 
-      {editOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">
-          <form
-            onSubmit={handleEditSave}
-            className="w-full max-w-md rounded-2xl border border-[#E2E8E1] bg-white p-6 shadow-xl space-y-4"
-          >
-            <h2 className="text-lg font-semibold text-[#15241C]">Edit Customer</h2>
-            <div>
-              <label className="block text-xs font-semibold uppercase text-[#4A5D52]">
-                Full Name
-              </label>
-              <input
-                type="text"
-                required
-                value={editForm.fullname}
-                onChange={(e) => setEditForm({ ...editForm, fullname: e.target.value })}
-                className="mt-1.5 w-full rounded-xl border border-[#DCE5D8] px-3 py-2 text-sm outline-none focus:border-[#397A50]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold uppercase text-[#4A5D52]">
-                Mobile Number
-              </label>
-              <input
-                type="text"
-                value={editForm.phone}
-                onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
-                className="mt-1.5 w-full rounded-xl border border-[#DCE5D8] px-3 py-2 text-sm outline-none focus:border-[#397A50]"
-              />
-            </div>
-            <div className="flex justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => setEditOpen(false)}
-                className="rounded-xl border border-[#DCE5D8] px-4 py-2 text-sm cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                disabled={saving}
-                className="rounded-xl bg-[#174D32] px-4 py-2 text-sm font-semibold text-white cursor-pointer"
-              >
-                {saving ? "Saving..." : "Save Changes"}
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
+      <SideDrawer
+        open={editOpen}
+        onClose={() => setEditOpen(false)}
+        title="Edit Customer"
+        subtitle={customer.email}
+        size="sm"
+      >
+        <form onSubmit={handleEditSave} className="space-y-4">
+          <div>
+            <label className="block text-xs font-semibold uppercase text-[#4A5D52]">
+              Full Name
+            </label>
+            <input
+              type="text"
+              required
+              value={editForm.fullname}
+              onChange={(e) => setEditForm({ ...editForm, fullname: e.target.value })}
+              className="mt-1.5 w-full rounded-xl border border-[#DCE5D8] px-3 py-2 text-sm outline-none focus:border-[#397A50]"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold uppercase text-[#4A5D52]">
+              Mobile Number
+            </label>
+            <input
+              type="text"
+              value={editForm.phone}
+              onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
+              className="mt-1.5 w-full rounded-xl border border-[#DCE5D8] px-3 py-2 text-sm outline-none focus:border-[#397A50]"
+            />
+          </div>
+          <div className="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onClick={() => setEditOpen(false)}
+              className="rounded-xl border border-[#DCE5D8] px-4 py-2 text-sm cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={saving}
+              className="rounded-xl bg-[#174D32] px-4 py-2 text-sm font-semibold text-white cursor-pointer"
+            >
+              {saving ? "Saving..." : "Save Changes"}
+            </button>
+          </div>
+        </form>
+      </SideDrawer>
     </div>
   );
 }

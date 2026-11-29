@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { X } from "lucide-react";
+import SideDrawer from "@/components/ui/SideDrawer";
 import { Api } from "@/services/service";
 import { LEAD_SOURCES, LEAD_STATUSES } from "./LeadConstants";
 
@@ -41,17 +41,14 @@ export default function LeadCreateModal({ open, admins = [], onClose, onCreated,
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-2xl rounded-2xl border border-[#E2E8E1] bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto"
-      >
-        <div className="flex items-center justify-between border-b border-[#E2E8E1] pb-3">
-          <h2 className="text-lg font-semibold text-[#174D32]">Add New Lead</h2>
-          <button type="button" onClick={onClose} className="rounded-lg p-1 hover:bg-[#F7F9F7] cursor-pointer">
-            <X className="h-4 w-4" />
-          </button>
-        </div>
+    <SideDrawer
+      open={open}
+      onClose={onClose}
+      title="Add New Lead"
+      subtitle="Lead Management"
+      size="lg"
+    >
+      <form onSubmit={handleSubmit} className="space-y-4">
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
@@ -199,6 +196,6 @@ export default function LeadCreateModal({ open, admins = [], onClose, onCreated,
           </button>
         </div>
       </form>
-    </div>
+    </SideDrawer>
   );
 }
