@@ -18,6 +18,10 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { CardSkeleton } from "@/components/ui/LoadingSkeleton";
 import ReusableDataTable from "@/components/ui/ReusableDataTable";
 import StatusBadge from "@/components/ui/StatusBadge";
+import {
+  OrdersStatusPieChart,
+  RevenueAreaChart,
+} from "@/components/admin/AnalyticsCharts";
 import { Api } from "@/services/service";
 
 function StatCard({ label, value, sub, icon: Icon, tone = "green" }) {
@@ -79,11 +83,6 @@ function AdminDashboard() {
   useEffect(() => {
     loadDashboard();
   }, [loadDashboard]);
-
-  const maxRevenue = Math.max(
-    1,
-    ...salesChart.map((item) => Number(item.revenue || item.total || 0)),
-  );
 
   const byStatus = overview?.orders?.byStatus || {};
   const completedOrders = byStatus.delivered || 0;
@@ -195,51 +194,15 @@ function AdminDashboard() {
             </Link>
           </div>
 
-          {salesChart.length === 0 ? (
-            <p className="py-16 text-center text-xs text-[#4A5D52]">
-              No revenue data recorded yet.
-            </p>
-          ) : (
-            <div className="mt-6 flex items-end gap-2 sm:gap-3 h-52 pt-4">
-              {salesChart.map((item, idx) => {
-                const val = Number(item.revenue || item.total || 0);
-                const heightPct = Math.max(6, Math.round((val / maxRevenue) * 100));
-                return (
-                  <div key={idx} className="flex-1 flex flex-col items-center gap-2 min-w-0">
-                    <div
-                      title={`${item.label || item.month || ""}: ₹${val.toLocaleString("en-IN")}`}
-                      style={{ height: `${heightPct}%` }}
-                      className="w-full max-w-[32px] rounded-t-lg bg-[#397A50] hover:bg-[#174D32] transition-colors"
-                    />
-                    <span className="text-[11px] text-[#4A5D52] truncate max-w-full">
-                      {item.label || item.month || idx + 1}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          )}
+          <div className="mt-4">
+            <RevenueAreaChart data={salesChart} />
+          </div>
         </div>
 
         <div className="lg:col-span-4 rounded-2xl border border-[#E2E8E1] bg-white p-6 shadow-xs">
           <h2 className="text-base font-semibold text-[#15241C]">Order Status Distribution</h2>
-          <p className="text-xs text-[#4A5D52]">Breakdown across all orders</p>
-
-          <div className="mt-5 space-y-3">
-            {Object.keys(byStatus).length === 0 ? (
-              <p className="py-10 text-center text-xs text-[#4A5D52]">No orders recorded yet.</p>
-            ) : (
-              Object.entries(byStatus).map(([statusKey, count]) => (
-                <div
-                  key={statusKey}
-                  className="flex items-center justify-between rounded-xl border border-[#E2E8E1] px-3.5 py-2.5"
-                >
-                  <StatusBadge status={statusKey} />
-                  <span className="text-sm font-semibold text-[#15241C]">{count}</span>
-                </div>
-              ))
-            )}
-          </div>
+          <p className="text-xs text-[#4A5D52] mb-2">Breakdown across all orders</p>
+          <OrdersStatusPieChart byStatus={byStatus} />
         </div>
       </div>
 

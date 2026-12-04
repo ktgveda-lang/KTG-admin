@@ -47,8 +47,13 @@ function CustomersPage({ toaster }) {
       if (dateTo) params.set("dateTo", dateTo);
 
       const res = await Api("get", `auth/users?${params.toString()}`, null, router);
-      setCustomers(Array.isArray(res?.data) ? res.data : []);
-      setPagination(res?.pagination || { total: 0, totalPages: 1 });
+      const list = Array.isArray(res?.data)
+        ? res.data
+        : Array.isArray(res?.data?.data)
+          ? res.data.data
+          : [];
+      setCustomers(list);
+      setPagination(res?.data?.pagination || res?.pagination || { total: 0, totalPages: 1 });
     } catch (err) {
       toaster?.({ type: "error", message: err?.message || "Failed to load customers" });
     } finally {

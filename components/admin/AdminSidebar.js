@@ -7,6 +7,7 @@ import {
   ContactRound,
   CreditCard,
   FileText,
+  History,
   LayoutDashboard,
   Leaf,
   LogOut,
@@ -39,6 +40,7 @@ export const ADMIN_NAV_GROUPS = [
       { href: "/contact-queries", label: "Contact Queries", icon: MessageSquare },
       { href: "/content", label: "Content", icon: FileText },
       { href: "/reports", label: "Reports", icon: BarChart3 },
+      { href: "/activities", label: "Activity Logs", icon: History },
     ],
   },
   {
