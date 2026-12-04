@@ -124,7 +124,7 @@ function ContactQueriesPage({ toaster }) {
   const handleExport = async () => {
     try {
       const token = localStorage.getItem("token") || "";
-      const base = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000").replace(/\/+$/, "");
+      const base = (process.env.NEXT_PUBLIC_API_URL || "https://ktg-backend.onrender.com").replace(/\/+$/, "");
       const params = new URLSearchParams();
       if (search.trim()) params.set("search", search.trim());
       if (statusFilter) params.set("status", statusFilter);

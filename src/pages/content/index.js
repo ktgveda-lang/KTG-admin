@@ -1,9 +1,10 @@
 import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Edit3, Plus, RefreshCw, X } from "lucide-react";
+import { Edit3, Plus, RefreshCw, Trash2, X } from "lucide-react";
 import isAuth from "@/components/isAuth";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import ConfirmationModal from "@/components/ui/ConfirmationModal";
 import ReusableDataTable from "@/components/ui/ReusableDataTable";
 import SideDrawer from "@/components/ui/SideDrawer";
 import StatusBadge from "@/components/ui/StatusBadge";
@@ -19,6 +20,7 @@ function ContentPage({ toaster }) {
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState({ title: "", slug: "", content: "", status: "active" });
   const [saving, setSaving] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState(null);
 
   const editorConfig = useMemo(
     () => ({
@@ -79,6 +81,21 @@ function ContentPage({ toaster }) {
       loadPages();
     } catch (err) {
       toaster?.({ type: "error", message: err?.message || "Could not save page" });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!deleteTarget) return;
+    setSaving(true);
+    try {
+      await Api("delete", `cms/${deleteTarget._id}`, null, router);
+      toaster?.({ type: "success", message: "Page deleted successfully" });
+      setDeleteTarget(null);
+      loadPages();
+    } catch (err) {
+      toaster?.({ type: "error", message: err?.message || "Could not delete page" });
     } finally {
       setSaving(false);
     }
@@ -150,16 +167,28 @@ function ContentPage({ toaster }) {
             },
             {
               key: "actions",
-              label: "Edit",
+              label: "Actions",
               render: (r) => (
-                <button
-                  type="button"
-                  onClick={() => openEdit(r)}
-                  className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#174D32] hover:bg-[#E9F1E5] cursor-pointer"
-                >
-                  <Edit3 className="h-3.5 w-3.5" />
-                  Edit
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => openEdit(r)}
+                    className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#174D32] hover:bg-[#E9F1E5] cursor-pointer"
+                  >
+                    <Edit3 className="h-3.5 w-3.5" />
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    disabled={Boolean(r.isSystem)}
+                    title={r.isSystem ? "System page cannot be deleted" : "Delete page"}
+                    onClick={() => setDeleteTarget(r)}
+                    className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Delete
+                  </button>
+                </div>
               ),
             },
           ]}
@@ -239,6 +268,16 @@ function ContentPage({ toaster }) {
             </div>
           </form>
       </SideDrawer>
+      <ConfirmationModal
+        open={Boolean(deleteTarget)}
+        title={`Delete ${deleteTarget?.title || "page"}?`}
+        description="This action permanently removes this CMS page."
+        confirmLabel="Delete"
+        confirmTone="danger"
+        loading={saving}
+        onConfirm={handleDelete}
+        onClose={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

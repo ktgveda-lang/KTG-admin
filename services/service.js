@@ -27,7 +27,7 @@ if (!axios.__busyGuard) {
 }
 
 const ConstantsUrl = `${(
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8001"
+  process.env.NEXT_PUBLIC_API_URL || "https://ktg-backend.onrender.com"
 ).replace(/\/+$/, "")}/`;
 
 function Api(method, url, data, router) {
