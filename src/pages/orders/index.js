@@ -130,6 +130,7 @@ function OrdersPage({ toaster }) {
             { key: "customer", label: "Customer", render: (r) => r.user?.fullname || r.address?.fullname || "Guest" },
             { key: "createdAt", label: "Date", render: (r) => new Date(r.createdAt).toLocaleDateString() },
             { key: "totalAmount", label: "Total", render: (r) => `₹${Number(r.totalAmount || 0).toLocaleString("en-IN")}` },
+            { key: "paymentMethod", label: "Method", render: (r) => <span className="text-xs font-semibold uppercase text-[#174D32]">{r.paymentMethod || "—"}</span> },
             { key: "paymentStatus", label: "Payment", render: (r) => <StatusBadge status={r.paymentStatus} /> },
             { key: "orderStatus", label: "Status", render: (r) => <StatusBadge status={r.orderStatus} /> },
             {
@@ -167,10 +168,44 @@ function OrdersPage({ toaster }) {
         {selectedOrder && (
           <div className="space-y-5">
             <div className="rounded-2xl border border-[#E2E8E1] bg-[#F7F9F7] p-4 text-sm space-y-1.5">
-              <p><strong>Customer:</strong> {selectedOrder.user?.fullname || selectedOrder.address?.fullname}</p>
+              <p><strong>Customer:</strong> {selectedOrder.user?.fullname || selectedOrder.address?.fullname || selectedOrder.guest?.fullname || "Guest"}</p>
+              <p><strong>Email / Phone:</strong> {selectedOrder.user?.email || selectedOrder.guest?.email || "—"} · {selectedOrder.address?.phone || selectedOrder.guest?.phone || "—"}</p>
               <p><strong>Total:</strong> ₹{Number(selectedOrder.totalAmount || 0).toLocaleString("en-IN")}</p>
               <p><strong>Payment Method:</strong> {selectedOrder.paymentMethod || "—"}</p>
+              <p><strong>Payment Status:</strong> <StatusBadge status={selectedOrder.paymentStatus} /></p>
+              {selectedOrder.paymentId && (
+                <p className="break-all"><strong>Razorpay / Payment ID:</strong> {selectedOrder.paymentId}</p>
+              )}
+              {selectedOrder.couponCode && (
+                <p><strong>Coupon:</strong> {selectedOrder.couponCode} (−₹{Number(selectedOrder.couponDiscount || 0).toLocaleString("en-IN")})</p>
+              )}
+              {selectedOrder.address && (
+                <p>
+                  <strong>Delivery Address:</strong>{" "}
+                  {[
+                    selectedOrder.address.line1,
+                    selectedOrder.address.line2,
+                    selectedOrder.address.city,
+                    selectedOrder.address.state,
+                    selectedOrder.address.pincode,
+                  ]
+                    .filter(Boolean)
+                    .join(", ")}
+                </p>
+              )}
             </div>
+
+            {selectedOrder.items?.length > 0 && (
+              <div className="rounded-2xl border border-[#E2E8E1] bg-white p-4 text-sm space-y-2">
+                <p className="text-xs font-semibold uppercase text-[#4A5D52]">Items</p>
+                {selectedOrder.items.map((item, idx) => (
+                  <div key={idx} className="flex justify-between text-xs border-b border-[#E2E8E1] pb-1.5 last:border-0 last:pb-0">
+                    <span>{item.name} × {item.quantity}</span>
+                    <span className="font-semibold">₹{Number(item.total || item.price * item.quantity).toLocaleString("en-IN")}</span>
+                  </div>
+                ))}
+              </div>
+            )}
             <div>
               <label className="block text-xs font-semibold uppercase text-[#4A5D52] mb-1.5">
                 Update Order Status

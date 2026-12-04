@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ContactRound,
+  CreditCard,
   FileText,
   LayoutDashboard,
   Leaf,
@@ -28,6 +29,7 @@ export const ADMIN_NAV_GROUPS = [
       { href: "/leads", label: "Lead Management", icon: ContactRound },
       { href: "/products", label: "Products", icon: Package },
       { href: "/orders", label: "Orders", icon: ShoppingBag },
+      { href: "/payments", label: "Payments", icon: CreditCard },
     ],
   },
   {
