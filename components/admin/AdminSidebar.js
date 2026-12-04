@@ -81,9 +81,12 @@ export default function AdminSidebar({
         {/* Brand Header */}
         <div className="flex h-16 items-center justify-between border-b border-[#E2E8E1] px-4">
           <Link href="/" className="flex items-center gap-2.5 overflow-hidden">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#174D32] text-white">
-              <Leaf className="h-5 w-5" />
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/icon-192.png"
+              alt="KTG Veda Logo"
+              className="h-9 w-9 shrink-0 rounded-xl border border-[#DCE5D8] bg-[#F4F2E8] object-contain"
+            />
             {!collapsed && (
               <div className="leading-tight">
                 <span className="block text-base font-bold tracking-tight text-[#174D32]">

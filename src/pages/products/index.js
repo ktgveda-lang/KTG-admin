@@ -25,7 +25,7 @@ const EMPTY_FORM = {
   status: "active",
   featured: false,
   ingredientsTitle: "Key Botanical Ingredients",
-  ingredientCards: [{ title: "", text: "" }],
+  ingredientCards: [{ title: "", text: "", icon: "" }],
   howToUseText: "",
   whatsInBoxText: "",
   storageInstructions: "",
@@ -109,8 +109,12 @@ function ProductsPage({ toaster }) {
       ingredientsTitle: p.ingredientsTitle || "Key Botanical Ingredients",
       ingredientCards:
         Array.isArray(p.ingredientCards) && p.ingredientCards.length > 0
-          ? p.ingredientCards.map((c) => ({ title: c.title || "", text: c.text || "" }))
-          : [{ title: "", text: "" }],
+          ? p.ingredientCards.map((c) => ({
+              title: c.title || "",
+              text: c.text || "",
+              icon: c.icon || "",
+            }))
+          : [{ title: "", text: "", icon: "" }],
       howToUseText: Array.isArray(p.howToUse) ? p.howToUse.join("\n") : "",
       whatsInBoxText: Array.isArray(p.whatsInBox) ? p.whatsInBox.join("\n") : "",
       storageInstructions: getMetafieldValue(p.metafields, "storage_instructions"),
@@ -130,7 +134,7 @@ function ProductsPage({ toaster }) {
   const addIngredientRow = () => {
     setForm({
       ...form,
-      ingredientCards: [...form.ingredientCards, { title: "", text: "" }],
+      ingredientCards: [...form.ingredientCards, { title: "", text: "", icon: "" }],
     });
   };
 
@@ -138,8 +142,24 @@ function ProductsPage({ toaster }) {
     const next = form.ingredientCards.filter((_, i) => i !== idx);
     setForm({
       ...form,
-      ingredientCards: next.length ? next : [{ title: "", text: "" }],
+      ingredientCards: next.length ? next : [{ title: "", text: "", icon: "" }],
     });
+  };
+
+  const handleIngredientImageUpload = async (idx, file) => {
+    if (!file) return;
+    try {
+      const fd = new FormData();
+      fd.append("image", file);
+      const res = await ApiFormData("post", "products/upload-media", fd, router);
+      const url = res?.data?.url || res?.url || "";
+      if (url) {
+        handleIngredientChange(idx, "icon", url);
+        toaster?.({ type: "success", message: "Ingredient image uploaded" });
+      }
+    } catch (err) {
+      toaster?.({ type: "error", message: err?.message || "Failed to upload ingredient image" });
+    }
   };
 
   const handleSave = async (e) => {
@@ -198,7 +218,11 @@ function ProductsPage({ toaster }) {
 
       fd.append("ingredientsTitle", form.ingredientsTitle.trim());
       const cleanIngredients = form.ingredientCards
-        .map((c) => ({ title: c.title.trim(), text: c.text.trim() }))
+        .map((c) => ({
+          title: c.title.trim(),
+          text: c.text.trim(),
+          icon: (c.icon || "").trim(),
+        }))
         .filter((c) => c.title || c.text);
       fd.append("ingredientCards", JSON.stringify(cleanIngredients));
 
@@ -619,30 +643,58 @@ function ProductsPage({ toaster }) {
               placeholder="Section title (e.g. Key Botanical Ingredients)"
               className="w-full rounded-xl border border-[#DCE5D8] px-3 py-2 text-sm"
             />
+            <p className="text-[11px] text-[#4A5D52]">
+              Tip: Add 3 ingredients per product (6 total across your 2 products) with images for the homepage Natural Ingredients section.
+            </p>
             {form.ingredientCards.map((card, idx) => (
-              <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-start">
-                <input
-                  type="text"
-                  value={card.title}
-                  onChange={(e) => handleIngredientChange(idx, "title", e.target.value)}
-                  placeholder="Herb / Seed name"
-                  className="sm:col-span-4 rounded-xl border border-[#DCE5D8] px-3 py-2 text-sm"
-                />
-                <input
-                  type="text"
-                  value={card.text}
-                  onChange={(e) => handleIngredientChange(idx, "text", e.target.value)}
-                  placeholder="Short botanical description"
-                  className="sm:col-span-7 rounded-xl border border-[#DCE5D8] px-3 py-2 text-sm"
-                />
-                <button
-                  type="button"
-                  onClick={() => removeIngredientRow(idx)}
-                  className="sm:col-span-1 rounded-lg p-2 text-red-600 hover:bg-red-50 cursor-pointer"
-                  aria-label="Remove ingredient"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
+              <div key={idx} className="rounded-xl border border-[#E2E8E1] p-3 space-y-2">
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-start">
+                  <input
+                    type="text"
+                    value={card.title}
+                    onChange={(e) => handleIngredientChange(idx, "title", e.target.value)}
+                    placeholder="Herb / Seed name"
+                    className="sm:col-span-4 rounded-xl border border-[#DCE5D8] px-3 py-2 text-sm"
+                  />
+                  <input
+                    type="text"
+                    value={card.text}
+                    onChange={(e) => handleIngredientChange(idx, "text", e.target.value)}
+                    placeholder="Short botanical description"
+                    className="sm:col-span-7 rounded-xl border border-[#DCE5D8] px-3 py-2 text-sm"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => removeIngredientRow(idx)}
+                    className="sm:col-span-1 rounded-lg p-2 text-red-600 hover:bg-red-50 cursor-pointer"
+                    aria-label="Remove ingredient"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+                <div className="flex items-center gap-3">
+                  {card.icon && (
+                    <div className="relative h-10 w-10 rounded-lg overflow-hidden border border-[#DCE5D8] shrink-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={card.icon} alt={card.title || "Ingredient"} className="h-full w-full object-cover" />
+                    </div>
+                  )}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handleIngredientImageUpload(idx, e.target.files?.[0])}
+                    className="text-xs text-[#4A5D52]"
+                  />
+                  {card.icon && (
+                    <button
+                      type="button"
+                      onClick={() => handleIngredientChange(idx, "icon", "")}
+                      className="text-xs text-red-600 hover:underline cursor-pointer"
+                    >
+                      Remove Image
+                    </button>
+                  )}
+                </div>
               </div>
             ))}
           </div>
