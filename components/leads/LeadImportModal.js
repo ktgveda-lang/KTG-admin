@@ -201,9 +201,9 @@ export default function LeadImportModal({ open, onClose, onImported, toaster, ro
                 <p className="text-xs text-[#174D32]">Valid</p>
                 <p className="text-lg font-bold text-[#174D32]">{preview.validCount}</p>
               </div>
-              <div className="rounded-xl bg-amber-50 p-3">
-                <p className="text-xs text-amber-800">Duplicates</p>
-                <p className="text-lg font-bold text-amber-800">{preview.duplicateCount}</p>
+              <div className="rounded-xl bg-slate-100 p-3">
+                <p className="text-xs text-slate-700">Duplicates</p>
+                <p className="text-lg font-bold text-slate-800">{preview.duplicateCount}</p>
               </div>
               <div className="rounded-xl bg-red-50 p-3">
                 <p className="text-xs text-red-700">Invalid</p>
@@ -231,7 +231,7 @@ export default function LeadImportModal({ open, onClose, onImported, toaster, ro
                         {r.error ? (
                           <span className="text-red-600">{r.error}</span>
                         ) : r.isDuplicate ? (
-                          <span className="text-amber-700">Duplicate</span>
+                          <span className="text-slate-600">Duplicate</span>
                         ) : (
                           <span className="text-[#174D32] font-medium">Valid</span>
                         )}
@@ -304,9 +304,9 @@ export default function LeadImportModal({ open, onClose, onImported, toaster, ro
                 <p className="text-xs text-sky-800">Updated</p>
                 <p className="text-xl font-bold text-sky-800">{result.updatedCount}</p>
               </div>
-              <div className="rounded-xl bg-amber-50 p-3">
-                <p className="text-xs text-amber-800">Skipped</p>
-                <p className="text-xl font-bold text-amber-800">{result.skippedCount}</p>
+              <div className="rounded-xl bg-slate-100 p-3">
+                <p className="text-xs text-slate-700">Skipped</p>
+                <p className="text-xl font-bold text-slate-800">{result.skippedCount}</p>
               </div>
               <div className="rounded-xl bg-red-50 p-3">
                 <p className="text-xs text-red-700">Failed</p>

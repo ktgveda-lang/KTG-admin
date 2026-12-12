@@ -21,7 +21,7 @@ export default function LeadStatsBar({ stats, loading }) {
       label: "Follow-up Pending",
       value: byStatus["Follow-up Required"] ?? 0,
       icon: Clock,
-      tone: "amber",
+      tone: "sage",
     },
     { label: "Converted", value: byStatus["Converted"] ?? 0, icon: CheckCircle2, tone: "green" },
     { label: "Not Interested", value: byStatus["Not Interested"] ?? 0, icon: ThumbsDown, tone: "slate" },
@@ -43,8 +43,8 @@ export default function LeadStatsBar({ stats, loading }) {
       {cards.map((card) => {
         const Icon = card.icon;
         const iconTone =
-          card.tone === "amber"
-            ? "bg-amber-50 text-amber-700"
+          card.tone === "sage"
+            ? "bg-[#E9F1E5] text-[#174D32]"
             : card.tone === "red"
               ? "bg-red-50 text-red-700"
               : card.tone === "slate"
