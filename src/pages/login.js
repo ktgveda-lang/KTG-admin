@@ -334,19 +334,9 @@ export default function Login(props) {
                   )}
                 </div>
 
-                <div className="flex justify-end mt-2 mb-6">
-                  <button
-                    type="button"
-                    className="text-xs text-[#397A50] font-semibold hover:text-[#174D32] hover:underline cursor-pointer"
-                    onClick={() => router.push("/forgot-password")}
-                  >
-                    Forgot Password?
-                  </button>
-                </div>
-
                 <button
                   type="submit"
-                  className="w-full h-12 rounded-full bg-[#174D32] hover:bg-[#113B26] text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="mt-6 w-full h-12 rounded-full bg-[#174D32] hover:bg-[#113B26] text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   Sign In
                   <ArrowRight size={16} />
