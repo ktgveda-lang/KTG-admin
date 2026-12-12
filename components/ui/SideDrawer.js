@@ -37,26 +37,26 @@ export default function SideDrawer({
       <div
         className={`h-full w-full ${SIZE_CLASSES[size] || SIZE_CLASSES.md} bg-white shadow-2xl flex flex-col overflow-hidden`}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-[#E2E8E1] px-6 py-4">
-          <div>
+        <div className="flex items-start justify-between gap-3 border-b border-[#E2E8E1] px-4 py-3.5 sm:px-6 sm:py-4">
+          <div className="min-w-0">
             {subtitle && (
               <p className="text-xs font-semibold uppercase tracking-wider text-[#397A50]">
                 {subtitle}
               </p>
             )}
-            <h2 className="text-lg font-bold text-[#174D32]">{title}</h2>
+            <h2 className="text-base sm:text-lg font-bold text-[#174D32] truncate">{title}</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close drawer"
-            className="rounded-lg p-1.5 text-[#4A5D52] hover:bg-[#F7F9F7] cursor-pointer"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#4A5D52] hover:bg-[#F7F9F7] cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6">{children}</div>
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6">{children}</div>
       </div>
     </div>
   );

@@ -41,7 +41,7 @@ export default function AdminHeader({ onMenuClick, onLogoutClick }) {
         <button
           type="button"
           onClick={onMenuClick}
-          className="rounded-xl p-2 text-[#174D32] hover:bg-[#E9F1E5] lg:hidden cursor-pointer"
+          className="flex h-11 w-11 items-center justify-center rounded-xl text-[#174D32] hover:bg-[#E9F1E5] lg:hidden cursor-pointer"
           aria-label="Open sidebar"
         >
           <Menu className="h-5 w-5" />
@@ -74,7 +74,7 @@ export default function AdminHeader({ onMenuClick, onLogoutClick }) {
           </button>
 
           {notifOpen && (
-            <div className="absolute right-0 mt-2 w-72 rounded-2xl border border-[#E2E8E1] bg-white p-3 shadow-lg">
+            <div className="absolute right-0 mt-2 w-[min(18rem,calc(100vw-2rem))] rounded-2xl border border-[#E2E8E1] bg-white p-3 shadow-lg">
               <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wider text-[#4A5D52] border-b border-[#E2E8E1]">
                 Notifications
               </p>

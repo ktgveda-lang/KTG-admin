@@ -27,6 +27,7 @@
 html,
 body {
   background: #f4f4f4;
+  overflow-x: clip;
 }
 
 body {

@@ -480,7 +480,7 @@ function ProductsPage({ toaster }) {
           </div>
 
           {/* Pricing & Inventory */}
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-semibold uppercase text-[#4A5D52]">Price (₹) *</label>
               <input
