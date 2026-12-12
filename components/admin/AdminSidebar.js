@@ -81,13 +81,17 @@ export default function AdminSidebar({
         } ${collapsed ? "lg:w-20" : "lg:w-64"} w-64`}
       >
         {/* Brand Header */}
-        <div className="flex h-16 items-center justify-between border-b border-[#E2E8E1] px-4">
-          <Link href="/" className="flex items-center gap-2.5 overflow-hidden">
+        <div
+          className={`flex h-16 items-center border-b border-[#E2E8E1] ${
+            collapsed ? "lg:justify-center lg:gap-1 lg:px-2 justify-between px-4" : "justify-between px-4"
+          }`}
+        >
+          <Link href="/" className="flex shrink-0 items-center gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/icon-192.png"
               alt="KTG Veda Logo"
-              className="h-9 w-9 shrink-0 rounded-xl border border-[#DCE5D8] bg-[#F4F2E8] object-contain"
+              className="h-9 w-9 shrink-0 aspect-square rounded-xl border border-[#DCE5D8] bg-[#F4F2E8] object-contain p-0.5"
             />
             {!collapsed && (
               <div className="leading-tight">
@@ -149,7 +153,16 @@ export default function AdminSidebar({
                           : "text-[#4A5D52] hover:bg-[#F7F9F7] hover:text-[#174D32]"
                       } ${collapsed ? "justify-center" : ""}`}
                     >
-                      <Icon className={`h-4 w-4 shrink-0 ${active ? "text-[#174D32]" : ""}`} />
+                      <Icon
+                        strokeWidth={1.75}
+                        className={`shrink-0 transition-all ${
+                          collapsed ? "lg:h-6 lg:w-6 h-[18px] w-[18px]" : "h-[18px] w-[18px]"
+                        } ${
+                          active
+                            ? "fill-[#397A50]/25 text-[#174D32]"
+                            : "fill-[#E9F1E5] text-[#397A50]"
+                        }`}
+                      />
                       {!collapsed && <span className="truncate">{item.label}</span>}
                     </Link>
                   );
@@ -169,7 +182,12 @@ export default function AdminSidebar({
               collapsed ? "justify-center" : ""
             }`}
           >
-            <LogOut className="h-4 w-4 shrink-0" />
+            <LogOut
+              strokeWidth={1.75}
+              className={`shrink-0 fill-red-100 text-red-600 transition-all ${
+                collapsed ? "lg:h-6 lg:w-6 h-[18px] w-[18px]" : "h-[18px] w-[18px]"
+              }`}
+            />
             {!collapsed && <span>Logout</span>}
           </button>
         </div>

@@ -25,7 +25,7 @@ function CustomerDetailPage({ toaster }) {
         setLoading(true);
         try {
             const res = await Api("get", `auth/users/${id}`, null, router);
-            const data = res?.data;
+            const data = res?.data?.data ?? res?.data ?? null;
             setCustomer(data);
             setEditForm({ fullname: data?.fullname || "", phone: data?.phone || "" });
         }

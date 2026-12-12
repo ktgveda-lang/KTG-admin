@@ -22,6 +22,17 @@ export default function Login(props) {
     const otpRefs = useRef([]);
     const [cooldown, setCooldown] = useState(0);
     const [resendAt, setResendAt] = useState(0);
+    const [checkingAuth, setCheckingAuth] = useState(true);
+    useEffect(() => {
+        if (typeof window === "undefined")
+            return;
+        const token = localStorage.getItem("token");
+        if (token) {
+            router.replace("/");
+            return;
+        }
+        setCheckingAuth(false);
+    }, [router]);
     useEffect(() => {
         const tick = () => setCooldown(Math.max(Math.ceil((resendAt - Date.now()) / 1000), 0));
         tick();
@@ -142,6 +153,8 @@ export default function Login(props) {
     const inputCls = (hasError) => `flex items-center gap-3 rounded-xl px-4 py-3 border transition-all ${hasError
         ? "border-red-300 bg-red-50"
         : "border-[#DCE5D8] bg-[#F8F5E9]/60 focus-within:border-[#397A50] focus-within:bg-white"}`;
+    if (checkingAuth)
+        return null;
     return (<div className="min-h-screen bg-[#F8F5E9] flex items-center justify-center p-4 sm:p-6 lg:p-8">
       <div className="w-full max-w-7xl overflow-hidden rounded-3xl border border-[#DCE5D8] bg-white shadow-sm grid lg:grid-cols-12">
         
